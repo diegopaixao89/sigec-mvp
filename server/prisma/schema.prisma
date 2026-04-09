@@ -1,0 +1,87 @@
+// Prisma schema for SIGEC MVP
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(RESIDENT)
+  apartment String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  bookings      Booking[]
+  parkingSpots  ParkingSpot[]
+  incidents     Incident[]
+}
+
+enum Role {
+  RESIDENT
+  MANAGER
+}
+
+model Resource {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  bookings Booking[]
+}
+
+model Booking {
+  id         String   @id @default(cuid())
+  resourceId String
+  userId     String
+  title      String
+  start      DateTime
+  end        DateTime
+  createdAt  DateTime @default(now())
+
+  resource Resource @relation(fields: [resourceId], references: [id])
+  user     User     @relation(fields: [userId], references: [id])
+
+  @@index([resourceId, start, end])
+  // For stricter uniqueness on identical time slots; overlap is checked in code.
+  @@unique([resourceId, start, end])
+}
+
+model ParkingSpot {
+  id        String   @id @default(cuid())
+  number    String
+  ownerId   String
+  isActive  Boolean  @default(true)
+  contact   String
+  createdAt DateTime @default(now())
+
+  owner User @relation(fields: [ownerId], references: [id])
+
+  @@index([number])
+}
+
+model Regulation {
+  id        String   @id @default(cuid())
+  content   String
+  updatedBy String
+  updatedAt DateTime @updatedAt
+
+  updater User @relation(fields: [updatedBy], references: [id])
+}
+
+model Incident {
+  id        String   @id @default(cuid())
+  title     String
+  description String
+  userId    String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}

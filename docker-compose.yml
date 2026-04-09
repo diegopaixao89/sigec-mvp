@@ -1,0 +1,25 @@
+services:
+  server:
+    build: ./server
+    container_name: sigec-server
+    ports:
+      - "4000:4000"
+    env_file:
+      - ./server/.env
+    volumes:
+      - ./server/prisma:/app/prisma
+      - ./server/src:/app/src
+      - sqlite_data:/app/data
+    depends_on: []
+  web:
+    build: ./web
+    container_name: sigec-web
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:4000
+    depends_on:
+      - server
+
+volumes:
+  sqlite_data:
