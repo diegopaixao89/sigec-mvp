@@ -1,9 +1,20 @@
 # SIGEC — Sistema de Gestão de Condomínio (MVP)
 
-> Criado em: **29 de agosto de 2025**
-> Stack: Node.js + Fastify + Prisma + React + Vite + Docker
+MVP full-stack de sistema de gestão de condomínio. Backend em **Node.js + Fastify + Prisma** (SQLite) e frontend em **Vite + React + TypeScript** com FullCalendar. Containerizado com Docker Compose.
 
-MVP do **Sistema de Gestão de Condomínio (SIGEC)** para testes locais. Backend em **Node.js + Fastify + Prisma** (SQLite no ambiente local) e frontend em **Vite + React** com **FullCalendar**.
+![CI](https://github.com/diegopaixao89/sigec-mvp/actions/workflows/ci.yml/badge.svg)
+
+---
+
+## Screenshots
+
+> Dashboard principal com calendário de reservas
+
+![Dashboard com calendário](docs/screenshots/dashboard.png)
+
+> Tela de login
+
+![Login](docs/screenshots/login.png)
 
 ---
 
